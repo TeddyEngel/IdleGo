@@ -16,6 +16,7 @@ target_include_directories(engine_core PUBLIC
 # Dependencies
 target_link_libraries(engine_core PUBLIC
   nlohmann_json::nlohmann_json
+  raylib
 )
 
 target_compile_features(engine_core PUBLIC cxx_std_20)
