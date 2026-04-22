@@ -1,7 +1,6 @@
 #ifndef RANDOM_MANAGER_HPP
 #define RANDOM_MANAGER_HPP
 
-// #include "interfaces/ILifecycle.hpp"
 #include "interfaces/IRandomManager.hpp"
 
 class RandomManager : public IRandomManager

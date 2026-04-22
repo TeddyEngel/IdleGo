@@ -1,4 +1,4 @@
-#include "UI/LoadingBar.hpp"
+#include "LoadingBar.hpp"
 
 #include <algorithm>
 #include <cstdio>

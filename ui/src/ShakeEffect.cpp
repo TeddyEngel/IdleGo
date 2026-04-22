@@ -1,4 +1,4 @@
-#include "UI/ShakeEffect.hpp"
+#include "ShakeEffect.hpp"
 
 #include "interfaces/IRandomManager.hpp"
 

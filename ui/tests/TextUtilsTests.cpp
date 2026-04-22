@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 
-#include "UI/TextUtils.hpp"
+#include "TextUtils.hpp"
 #include "BigNumber.hpp"
 
 class TextUtilsTests : public ::testing::Test

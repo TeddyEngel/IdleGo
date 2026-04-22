@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 
-#include "UI/ScrollView.hpp"
+#include "ScrollView.hpp"
 
 class ScrollViewTests : public ::testing::Test
 {

@@ -1,4 +1,4 @@
-#include "UI/GridPanel.hpp"
+#include "GridPanel.hpp"
 
 GridPanel::GridPanel(int x, int y, int columns, int cellWidth, int cellHeight, int columnSpacing, int rowSpacing)
     : _columns(columns)

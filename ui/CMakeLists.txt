@@ -3,20 +3,22 @@ cmake_minimum_required(VERSION 3.20)
 add_library(engine_ui STATIC
   src/Element.cpp
   src/ToastManager.cpp
-  src/UI/Panel.cpp
-  src/UI/Label.cpp
-  src/UI/Button.cpp
-  src/UI/TextButton.cpp
-  src/UI/ImageView.cpp
-  src/UI/GridPanel.cpp
-  src/UI/ScrollView.cpp
-  src/UI/LoadingBar.cpp
-  src/UI/FloatingText.cpp
-  src/UI/FloatingTextHelper.cpp
-  src/UI/TextUtils.cpp
-  src/UI/ShakeEffect.cpp
-  src/UI/ParticleEmitter.cpp
-  src/UI/DragDropBehavior.cpp
+  src/InputState.cpp
+  src/ScissorStack.cpp
+  src/Panel.cpp
+  src/Label.cpp
+  src/Button.cpp
+  src/TextButton.cpp
+  src/ImageView.cpp
+  src/GridPanel.cpp
+  src/ScrollView.cpp
+  src/LoadingBar.cpp
+  src/FloatingText.cpp
+  src/FloatingTextHelper.cpp
+  src/TextUtils.cpp
+  src/ShakeEffect.cpp
+  src/ParticleEmitter.cpp
+  src/DragDropBehavior.cpp
 )
 
 target_include_directories(engine_ui PUBLIC

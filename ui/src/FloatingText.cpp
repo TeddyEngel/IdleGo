@@ -1,4 +1,4 @@
-#include "UI/FloatingText.hpp"
+#include "FloatingText.hpp"
 
 FloatingText::FloatingText(Font font, const std::string& text, int x, int y, float fontSize, float spacing, Color color, Vector2 direction, float speed, float duration)
     : _font(font)

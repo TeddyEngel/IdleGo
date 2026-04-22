@@ -3,12 +3,9 @@ cmake_minimum_required(VERSION 3.20)
 add_library(engine_resources STATIC
   src/TextureResource.cpp
   src/FontResource.cpp
-  src/ScissorStack.cpp
   src/TextureManager.cpp
   src/FontManager.cpp
   src/AudioManager.cpp
-  src/RandomManager.cpp
-  src/InputState.cpp
 )
 
 target_include_directories(engine_resources PUBLIC

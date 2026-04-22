@@ -2,7 +2,7 @@
 #define PARTICLE_HPP
 
 #include "raylib.h"
-#include "UI/ParticleConfig.hpp"
+#include "ParticleConfig.hpp"
 
 struct Particle
 {

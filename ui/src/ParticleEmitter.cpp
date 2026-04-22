@@ -1,4 +1,4 @@
-#include "UI/ParticleEmitter.hpp"
+#include "ParticleEmitter.hpp"
 
 #include "interfaces/IRandomManager.hpp"
 #include "RenderLayer.hpp"

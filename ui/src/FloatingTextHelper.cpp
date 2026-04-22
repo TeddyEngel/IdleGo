@@ -1,8 +1,8 @@
-#include "UI/FloatingTextHelper.hpp"
+#include "FloatingTextHelper.hpp"
 
 #include "Element.hpp"
-#include "UI/FloatingText.hpp"
-#include "UI/Label.hpp"
+#include "FloatingText.hpp"
+#include "Label.hpp"
 
 std::unordered_map<std::string, double> FloatingTextHelper::_lastSpawnTimes;
 

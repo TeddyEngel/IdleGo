@@ -1,6 +1,6 @@
-#include "UI/Label.hpp"
+#include "Label.hpp"
 
-#include "UI/TextUtils.hpp"
+#include "TextUtils.hpp"
 
 Label::Label(Font font, const std::string& text, Vector2 position, float fontSize, float spacing, Color color, bool strike)
     : _font(font)

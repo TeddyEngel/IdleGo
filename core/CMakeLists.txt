@@ -7,6 +7,7 @@ add_library(engine_core STATIC
   src/TweenSystem.cpp
   src/FormatUtils.cpp
   src/MathUtils.cpp
+  src/RandomManager.cpp
 )
 
 target_include_directories(engine_core PUBLIC

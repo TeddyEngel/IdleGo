@@ -2,8 +2,8 @@
 #define PARTICLE_EMITTER_HPP
 
 #include "Element.hpp"
-#include "UI/Particle.hpp"
-#include "UI/ParticleConfig.hpp"
+#include "Particle.hpp"
+#include "ParticleConfig.hpp"
 
 #include <vector>
 

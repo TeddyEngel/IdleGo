@@ -1,4 +1,4 @@
-#include "UI/Panel.hpp"
+#include "Panel.hpp"
 
 Panel::Panel(int x, int y, int width, int height, Color fillColor, Color borderColor, float opacity, bool showBorder)
     : _width(width)
