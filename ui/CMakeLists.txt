@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.20)
 
-# Engine UI Library - UI framework (depends on core + resources + raylib)
 add_library(engine_ui STATIC
   src/Element.cpp
+  src/ToastManager.cpp
   src/UI/Panel.cpp
   src/UI/Label.cpp
   src/UI/Button.cpp
@@ -32,3 +32,7 @@ target_link_libraries(engine_ui PUBLIC
 )
 
 target_compile_features(engine_ui PUBLIC cxx_std_20)
+
+if(BUILD_TESTING)
+  add_subdirectory(tests)
+endif()
