@@ -10,3 +10,7 @@ target_include_directories(engine_net PUBLIC
 )
 
 target_compile_features(engine_net PUBLIC cxx_std_20)
+
+if(BUILD_TESTING)
+  add_subdirectory(tests)
+endif()
