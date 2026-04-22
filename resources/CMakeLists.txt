@@ -1,6 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
 
-# Engine Resources Library - Asset management (depends on core + raylib)
 add_library(engine_resources STATIC
   src/TextureResource.cpp
   src/FontResource.cpp
@@ -24,3 +23,7 @@ target_link_libraries(engine_resources PUBLIC
 )
 
 target_compile_features(engine_resources PUBLIC cxx_std_20)
+
+if(BUILD_TESTING)
+  add_subdirectory(tests)
+endif()
