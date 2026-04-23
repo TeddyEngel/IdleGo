@@ -6,6 +6,8 @@ add_library(engine_resources STATIC
   src/TextureManager.cpp
   src/FontManager.cpp
   src/AudioManager.cpp
+  src/TextureAtlas.cpp
+  src/Animation.cpp
 )
 
 target_include_directories(engine_resources PUBLIC
