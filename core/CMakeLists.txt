@@ -9,6 +9,7 @@ add_library(engine_core STATIC
   src/MathUtils.cpp
   src/RandomManager.cpp
   src/LocalizationManager.cpp
+  src/TimeManager.cpp
 )
 
 target_include_directories(engine_core PUBLIC

@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.20)
+
+add_library(engine_audio STATIC
+  src/AudioManager.cpp
+)
+
+target_include_directories(engine_audio PUBLIC
+  ${CMAKE_CURRENT_SOURCE_DIR}/include
+  ${CMAKE_SOURCE_DIR}/include
+)
+
+# Dependencies
+target_link_libraries(engine_audio PUBLIC
+  engine_core
+  raylib
+)
+
+target_compile_features(engine_audio PUBLIC cxx_std_20)
+
+if(BUILD_TESTING)
+  add_subdirectory(tests)
+endif()
