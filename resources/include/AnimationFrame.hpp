@@ -1,7 +1,6 @@
 #ifndef ANIMATION_FRAME_HPP
 #define ANIMATION_FRAME_HPP
 
-#include "raylib.h"
 #include <string>
 
 struct AnimationFrame
