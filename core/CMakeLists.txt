@@ -8,6 +8,7 @@ add_library(engine_core STATIC
   src/FormatUtils.cpp
   src/MathUtils.cpp
   src/RandomManager.cpp
+  src/TimeManager.cpp
 )
 
 target_include_directories(engine_core PUBLIC
