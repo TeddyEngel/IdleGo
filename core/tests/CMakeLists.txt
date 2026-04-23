@@ -6,6 +6,7 @@ add_executable(engine_core_tests
   SignalTests.cpp
   StateMachineTests.cpp
   TimerTests.cpp
+  TimeManagerTests.cpp
   TweenTests.cpp
   TweenSystemTests.cpp
 )
