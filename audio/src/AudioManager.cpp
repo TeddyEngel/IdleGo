@@ -22,20 +22,6 @@ bool AudioManager::init()
         return false;
     }
 
-    if (!loadSound("coin", "assets/audio/coin.wav", AudioChannel::SFX))
-        return false;
-
-    if (!loadSound("mining-hit", "assets/audio/sfx/mining-hit.wav", AudioChannel::SFX))
-        return false;
-
-    _music = LoadMusicStream("assets/audio/music/soundtrack.wav");
-    if (!IsMusicValid(_music))
-    {
-        LOG_ERROR("Failed to load music: assets/audio/music/soundtrack.wav");
-        return false;
-    }
-    SetMusicVolume(_music, getEffectiveVolume(AudioChannel::Music));
-    
     return true;
 }
 
@@ -140,16 +126,31 @@ void AudioManager::reset()
         SetMusicVolume(_music, 1.0f);
 }
 
-bool AudioManager::loadSound(const std::string& name, const std::string& path, AudioChannel channel)
+bool AudioManager::registerSound(const char* name, const char* path, AudioChannel channel)
 {
-    Sound sound = LoadSound(path.c_str());
+    Sound sound = LoadSound(path);
     if (!IsSoundValid(sound))
     {
-        LOG_ERROR("Failed to load sound: %s", path.c_str());
+        LOG_ERROR("Failed to load sound: %s", path);
         return false;
     }
 
     _sounds[name] = SoundEntry{sound, channel};
+    return true;
+}
+
+bool AudioManager::registerMusic(const char* path)
+{
+    if (IsMusicValid(_music))
+        UnloadMusicStream(_music);
+
+    _music = LoadMusicStream(path);
+    if (!IsMusicValid(_music))
+    {
+        LOG_ERROR("Failed to load music: %s", path);
+        return false;
+    }
+    SetMusicVolume(_music, getEffectiveVolume(AudioChannel::Music));
     return true;
 }
 

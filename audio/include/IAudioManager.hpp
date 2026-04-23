@@ -17,6 +17,9 @@ public:
 
     virtual void playSound(const char* name) const = 0;
 
+    virtual bool registerSound(const char* name, const char* path, AudioChannel channel) = 0;
+    virtual bool registerMusic(const char* path) = 0;
+
     virtual void setChannelVolume(AudioChannel channel, float volume) = 0;
     virtual float getChannelVolume(AudioChannel channel) const = 0;
 

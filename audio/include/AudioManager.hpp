@@ -24,6 +24,9 @@ public:
 
     void playSound(const char* name) const override;
 
+    bool registerSound(const char* name, const char* path, AudioChannel channel) override;
+    bool registerMusic(const char* path) override;
+
     void setChannelVolume(AudioChannel channel, float volume) override;
     float getChannelVolume(AudioChannel channel) const override;
 
@@ -38,7 +41,6 @@ public:
     void reset() override;
 
 private:
-    bool loadSound(const std::string& name, const std::string& path, AudioChannel channel);
     float getEffectiveVolume(AudioChannel channel) const;
 
     struct SoundEntry
