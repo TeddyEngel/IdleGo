@@ -19,6 +19,7 @@ public:
     bool loadFromString(const std::string& jsonContent);
 
     void setLocale(const std::string& locale);
+    bool setLocaleWithFile(const std::string& locale, const std::string& filePath);
     const std::string& getLocale() const { return _locale; }
 
     void setPluralRule(PluralRuleFunction rule);

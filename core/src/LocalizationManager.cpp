@@ -65,9 +65,16 @@ bool LocalizationManager::loadFromString(const std::string& jsonContent)
 void LocalizationManager::setLocale(const std::string& locale)
 {
     _locale = locale;
+    _pluralRule = PluralRules::getRuleForLocale(locale);
+}
 
-    if (locale == "en")
-        _pluralRule = PluralRules::getEnglishCategory;
+bool LocalizationManager::setLocaleWithFile(const std::string& locale, const std::string& filePath)
+{
+    clear();
+    if (!loadFromFile(filePath))
+        return false;
+    setLocale(locale);
+    return true;
 }
 
 void LocalizationManager::setPluralRule(PluralRuleFunction rule)
