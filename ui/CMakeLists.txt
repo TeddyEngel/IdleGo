@@ -19,6 +19,10 @@ add_library(engine_ui STATIC
   src/ShakeEffect.cpp
   src/ParticleEmitter.cpp
   src/DragDropBehavior.cpp
+  src/Slider.cpp
+  src/Checkbox.cpp
+  src/RadioButton.cpp
+  src/NineSlice.cpp
 )
 
 target_include_directories(engine_ui PUBLIC
