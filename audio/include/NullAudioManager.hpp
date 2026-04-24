@@ -21,8 +21,8 @@ public:
 
     void playSound(const char*) const override {}
 
-    bool registerSound(const char*, const char*, AudioChannel) override { return true; }
-    bool registerMusic(const char*) override { return true; }
+    bool loadSound(const char*, const char*, AudioChannel) override { return true; }
+    bool loadMusic(const char*) override { return true; }
 
     void setChannelVolume(AudioChannel channel, float volume) override
     {

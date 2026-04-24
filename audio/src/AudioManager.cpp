@@ -126,7 +126,7 @@ void AudioManager::reset()
         SetMusicVolume(_music, 1.0f);
 }
 
-bool AudioManager::registerSound(const char* name, const char* path, AudioChannel channel)
+bool AudioManager::loadSound(const char* name, const char* path, AudioChannel channel)
 {
     Sound sound = LoadSound(path);
     if (!IsSoundValid(sound))
@@ -139,7 +139,7 @@ bool AudioManager::registerSound(const char* name, const char* path, AudioChanne
     return true;
 }
 
-bool AudioManager::registerMusic(const char* path)
+bool AudioManager::loadMusic(const char* path)
 {
     if (IsMusicValid(_music))
         UnloadMusicStream(_music);
