@@ -52,6 +52,15 @@ public:
         return dynamic_cast<T*>(it->second);
     }
 
+    template<typename T>
+    const T* getChild(const std::string& id) const
+    {
+        auto it = _childrenById.find(id);
+        if (it == _childrenById.end())
+            return nullptr;
+        return dynamic_cast<const T*>(it->second);
+    }
+
     const std::string& getId() const { return _id; }
     Element* getParent() const { return _parent; }
 

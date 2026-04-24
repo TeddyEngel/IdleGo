@@ -1,5 +1,7 @@
 #include "stripe/bridges/WebPaymentBridge.hpp"
 
+#include "UrlUtils.hpp"
+
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
 
@@ -28,6 +30,12 @@ EM_JS(void, js_clearUrlParameters, (), {
 void WebPaymentBridge::openCheckout(const std::string& checkoutUrl, CompletionCallback callback)
 {
 #ifdef __EMSCRIPTEN__
+    if (!UrlUtils::isValidStripeUrl(checkoutUrl))
+    {
+        if (callback)
+            callback(false, "");
+        return;
+    }
     _pendingCallback = callback;
     js_openStripeCheckout(checkoutUrl.c_str());
 #else

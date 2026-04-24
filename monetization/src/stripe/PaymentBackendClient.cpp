@@ -1,6 +1,7 @@
 #include "stripe/PaymentBackendClient.hpp"
 
 #include "net/IHttpClient.hpp"
+#include "UrlUtils.hpp"
 
 #include <nlohmann/json.hpp>
 
@@ -53,7 +54,7 @@ void PaymentBackendClient::fetchEntitlements(const std::string& playerId, Entitl
     HttpHeaders headers;
     headers["Content-Type"] = "application/json";
 
-    std::string url = _backendUrl + "/entitlements?playerId=" + playerId;
+    std::string url = _backendUrl + "/entitlements?playerId=" + UrlUtils::encodeQueryParameter(playerId);
 
     _httpClient->get(url, headers,
         [callback](const HttpResponse& response)
