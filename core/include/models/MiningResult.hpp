@@ -6,6 +6,7 @@
 struct MiningResult
 {
     bool dodged = false;
+    bool isCrit = false;
     BigNumber damageDealt = BigNumber(0);
     bool resourceDestroyed = false;
 };

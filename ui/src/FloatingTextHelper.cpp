@@ -26,17 +26,17 @@ void FloatingTextHelper::spawnDeltaRight(Element& parent, const Font& font, Labe
     spawnDelta(parent, font, label, delta, { 1.0f, 0.0f }, { offset.x + 20, offset.y });
 }
 
-void FloatingTextHelper::spawnDeltaUp(Element& parent, const Font& font, const std::string& channelId, int x, int y, const BigNumber& delta)
+void FloatingTextHelper::spawnDeltaUp(Element& parent, const Font& font, const std::string& channelId, int x, int y, const BigNumber& delta, float fontSizeMultiplier)
 {
-    spawnDelta(parent, font, channelId, x, y, delta, { 0.0f, -1.0f });
+    spawnDelta(parent, font, channelId, x, y, delta, { 0.0f, -1.0f }, fontSizeMultiplier);
 }
 
-void FloatingTextHelper::spawnDeltaDown(Element& parent, const Font& font, const std::string& channelId, int x, int y, const BigNumber& delta)
+void FloatingTextHelper::spawnDeltaDown(Element& parent, const Font& font, const std::string& channelId, int x, int y, const BigNumber& delta, float fontSizeMultiplier)
 {
-    spawnDelta(parent, font, channelId, x, y, delta, { 0.0f, 1.0f });
+    spawnDelta(parent, font, channelId, x, y, delta, { 0.0f, 1.0f }, fontSizeMultiplier);
 }
 
-void FloatingTextHelper::spawnText(Element& parent, const Font& font, const std::string& channelId, int x, int y, const std::string& text, Color color)
+void FloatingTextHelper::spawnText(Element& parent, const Font& font, const std::string& channelId, int x, int y, const std::string& text, Color color, float fontSizeMultiplier)
 {
     double now = GetTime();
     double& lastSpawnTime = _lastSpawnTimes[channelId];
@@ -48,13 +48,13 @@ void FloatingTextHelper::spawnText(Element& parent, const Font& font, const std:
 
     float speed = 30.0f;
     float duration = 1.0f;
-    float fontSize = font.baseSize * 1.7f;
+    float fontSize = font.baseSize * fontSizeMultiplier;
     Vector2 direction = { 0.0f, 1.0f };
 
     parent.addChild<FloatingText>("", font, text, x, y, fontSize, 4.0f, color, direction, speed, duration);
 }
 
-void FloatingTextHelper::spawnDelta(Element& parent, const Font& font, const std::string& channelId, int x, int y, const BigNumber& delta, Vector2 direction)
+void FloatingTextHelper::spawnDelta(Element& parent, const Font& font, const std::string& channelId, int x, int y, const BigNumber& delta, Vector2 direction, float fontSizeMultiplier)
 {
     if (delta.isZero())
         return;
@@ -66,7 +66,7 @@ void FloatingTextHelper::spawnDelta(Element& parent, const Font& font, const std
         return;
 
     lastSpawnTime = now;
-    doSpawn(parent, font, x, y, delta, direction);
+    doSpawn(parent, font, x, y, delta, direction, fontSizeMultiplier);
 }
 
 void FloatingTextHelper::spawnDelta(Element& parent, const Font& font, Label& label, const BigNumber& delta, Vector2 direction, Vector2 offset)
@@ -82,10 +82,10 @@ void FloatingTextHelper::spawnDelta(Element& parent, const Font& font, Label& la
         return;
 
     lastSpawnTime = now;
-    doSpawn(parent, font, label.getX() + static_cast<int>(offset.x), label.getY() + static_cast<int>(offset.y), delta, direction);
+    doSpawn(parent, font, label.getX() + static_cast<int>(offset.x), label.getY() + static_cast<int>(offset.y), delta, direction, 1.7f);
 }
 
-void FloatingTextHelper::doSpawn(Element& parent, const Font& font, int x, int y, const BigNumber& delta, Vector2 direction)
+void FloatingTextHelper::doSpawn(Element& parent, const Font& font, int x, int y, const BigNumber& delta, Vector2 direction, float fontSizeMultiplier)
 {
     if (delta.isZero())
         return;
@@ -94,7 +94,7 @@ void FloatingTextHelper::doSpawn(Element& parent, const Font& font, int x, int y
     Color color = delta.isPositive() ? DARKGREEN : RED;
     float speed = 30.0f;
     float duration = 1.0f;
-    float fontSize = font.baseSize * 1.7f;
+    float fontSize = font.baseSize * fontSizeMultiplier;
 
     parent.addChild<FloatingText>("", font, text, x, y, fontSize, 4.0f, color, direction, speed, duration);
 }
