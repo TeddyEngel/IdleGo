@@ -55,7 +55,8 @@ void WebHttpClient::get(const std::string& url, const HttpHeaders& headers, Http
 
     emscripten_fetch_attr_t attr;
     emscripten_fetch_attr_init(&attr);
-    strcpy(attr.requestMethod, "GET");
+    strncpy(attr.requestMethod, "GET", sizeof(attr.requestMethod) - 1);
+    attr.requestMethod[sizeof(attr.requestMethod) - 1] = '\0';
     attr.attributes = EMSCRIPTEN_FETCH_LOAD_TO_MEMORY;
     attr.onsuccess = onFetchSuccess;
     attr.onerror = onFetchError;
@@ -88,7 +89,8 @@ void WebHttpClient::post(const std::string& url, const std::string& body, const 
 
     emscripten_fetch_attr_t attr;
     emscripten_fetch_attr_init(&attr);
-    strcpy(attr.requestMethod, "POST");
+    strncpy(attr.requestMethod, "POST", sizeof(attr.requestMethod) - 1);
+    attr.requestMethod[sizeof(attr.requestMethod) - 1] = '\0';
     attr.attributes = EMSCRIPTEN_FETCH_LOAD_TO_MEMORY;
     attr.onsuccess = onFetchSuccess;
     attr.onerror = onFetchError;
