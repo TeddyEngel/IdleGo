@@ -11,7 +11,6 @@ add_library(engine_monetization STATIC
 
 target_include_directories(engine_monetization PUBLIC
   ${CMAKE_CURRENT_SOURCE_DIR}/include
-  ${CMAKE_SOURCE_DIR}/include
 )
 
 # Dependencies

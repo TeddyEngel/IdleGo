@@ -27,7 +27,6 @@ add_library(engine_ui STATIC
 
 target_include_directories(engine_ui PUBLIC
   ${CMAKE_CURRENT_SOURCE_DIR}/include
-  ${CMAKE_SOURCE_DIR}/include
 )
 
 # Dependencies
