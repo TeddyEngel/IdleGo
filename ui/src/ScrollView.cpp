@@ -10,6 +10,7 @@ ScrollView::ScrollView(int x, int y, int width, int height)
     , _contentHeight(height)
     , _scrollOffset(0.0f)
     , _isDragging(false)
+    , _pressStartedInside(false)
     , _dragStartY(0)
     , _dragStartOffset(0.0f)
 {
@@ -65,13 +66,20 @@ void ScrollView::onUpdate(float deltaTime)
 {
     (void)deltaTime;
 
-    if (isInputConsumed())
+    bool mouseInViewport = isMouseInViewport();
+
+    if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
     {
-        _isDragging = false;
-        return;
+        _pressStartedInside = mouseInViewport && !isInputConsumed();
     }
 
-    bool mouseInViewport = isMouseInViewport();
+    if (isInputConsumed() || !_pressStartedInside)
+    {
+        _isDragging = false;
+        if (!IsMouseButtonDown(MOUSE_BUTTON_LEFT))
+            _pressStartedInside = false;
+        return;
+    }
 
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && mouseInViewport && canScroll())
     {
@@ -91,8 +99,12 @@ void ScrollView::onUpdate(float deltaTime)
         else
         {
             _isDragging = false;
+            _pressStartedInside = false;
         }
     }
+
+    if (!IsMouseButtonDown(MOUSE_BUTTON_LEFT))
+        _pressStartedInside = false;
 
     float wheel = GetMouseWheelMove();
     if (wheel != 0.0f && mouseInViewport && canScroll())
@@ -111,5 +123,5 @@ void ScrollView::onPostRender() const
 
 bool ScrollView::consumesInput() const
 {
-    return _isDragging;
+    return _isDragging || _pressStartedInside;
 }

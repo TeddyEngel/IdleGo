@@ -42,6 +42,7 @@ private:
     float _scrollOffset;
 
     bool _isDragging;
+    bool _pressStartedInside;
     int _dragStartY;
     float _dragStartOffset;
 };
