@@ -2,12 +2,12 @@
 
 bool TextureManager::init()
 {
-    preload({
-        "assets/sprites/ressources/Dirt.png",
-        "assets/sprites/ressources/Cracks25.png",
-        "assets/sprites/ressources/Cracks50.png",
-        "assets/sprites/ressources/Cracks75.png"
-    });
+    // preload({
+    //     "assets/sprites/ressources/Dirt.png"
+        // "assets/sprites/ressources/Cracks25.png",
+        // "assets/sprites/ressources/Cracks50.png",
+        // "assets/sprites/ressources/Cracks75.png"
+    // });
     return true;
 }
 
