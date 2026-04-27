@@ -87,7 +87,7 @@ void ParticleEmitter::emitRectangleCritical(float x, float y, Color colorStart, 
     config.gravity = 350.0f;
     config.scaleStart = 1.1f;
     config.scaleEnd = 0.25f;
-    config.count = 16;
+    config.count = 20;
     emit(x, y, config);
 }
 
