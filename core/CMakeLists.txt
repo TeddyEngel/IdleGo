@@ -2,6 +2,7 @@ cmake_minimum_required(VERSION 3.20)
 
 add_library(engine_core STATIC
   src/BigNumber.cpp
+  src/ColorUtils.cpp
   src/Timer.cpp
   src/Tween.cpp
   src/TweenSystem.cpp

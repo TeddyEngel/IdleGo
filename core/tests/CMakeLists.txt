@@ -1,5 +1,6 @@
 add_executable(engine_core_tests
   BigNumberTests.cpp
+  ColorUtilsTests.cpp
   FormatUtilsTests.cpp
   LogTests.cpp
   MathUtilsTests.cpp
