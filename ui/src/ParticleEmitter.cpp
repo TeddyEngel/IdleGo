@@ -71,6 +71,26 @@ void ParticleEmitter::emitRectangle(float x, float y, Color colorStart, Color co
     emit(x, y, config);
 }
 
+void ParticleEmitter::emitRectangleCritical(float x, float y, Color colorStart, Color colorEnd)
+{
+    ParticleConfig config;
+    config.renderMode = ParticleRenderMode::Rectangle;
+    config.size = {7.0f, 7.0f};
+    config.colorStart = colorStart;
+    config.colorEnd = colorEnd;
+    config.lifetimeMin = 0.35f;
+    config.lifetimeMax = 0.7f;
+    config.speedMin = 100.0f;
+    config.speedMax = 200.0f;
+    config.direction = -90.0f;
+    config.spreadAngle = 180.0f;
+    config.gravity = 350.0f;
+    config.scaleStart = 1.1f;
+    config.scaleEnd = 0.25f;
+    config.count = 16;
+    emit(x, y, config);
+}
+
 void ParticleEmitter::emitRectangleBurst(float x, float y, Color colorStart, Color colorEnd)
 {
     ParticleConfig config;

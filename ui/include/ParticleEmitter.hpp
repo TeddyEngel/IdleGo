@@ -18,6 +18,7 @@ public:
 
     void emit(float x, float y, const ParticleConfig& config);
     void emitRectangle(float x, float y, Color colorStart, Color colorEnd);
+    void emitRectangleCritical(float x, float y, Color colorStart, Color colorEnd);
     void emitRectangleBurst(float x, float y, Color colorStart, Color colorEnd);
     bool hasActiveParticles() const;
     int getActiveParticleCount() const;
