@@ -36,6 +36,18 @@ void Label::clearOutline()
     _hasOutline = false;
 }
 
+void Label::setShadow(Color shadowColor, int shadowOffset)
+{
+    _hasShadow = true;
+    _shadowColor = shadowColor;
+    _shadowOffset = shadowOffset;
+}
+
+void Label::clearShadow()
+{
+    _hasShadow = false;
+}
+
 void Label::onRender() const
 {
     Vector2 position = getAbsolutePosition();
@@ -44,6 +56,8 @@ void Label::onRender() const
         DrawStrikeEx(_font, _text.c_str(), position, _fontSize, _spacing, _color);
     else if (_hasOutline)
         DrawTextOutlineEx(_font, _text.c_str(), position, _fontSize, _spacing, _color, _outlineColor, _outlineSize);
+    else if (_hasShadow)
+        DrawTextShadowEx(_font, _text.c_str(), position, _fontSize, _spacing, _color, _shadowColor, _shadowOffset);
     else
         DrawTextEx(_font, _text.c_str(), position, _fontSize, _spacing, _color);
 }

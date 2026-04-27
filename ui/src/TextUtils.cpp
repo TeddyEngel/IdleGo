@@ -45,6 +45,13 @@ void DrawTextOutlineEx(Font font, const char* text, Vector2 position, float font
     DrawTextEx(font, text, position, fontSize, spacing, textColor);
 }
 
+void DrawTextShadowEx(Font font, const char* text, Vector2 position, float fontSize, float spacing, Color textColor, Color shadowColor, int shadowOffset)
+{
+    float offset = static_cast<float>(shadowOffset);
+    DrawTextEx(font, text, { position.x + offset, position.y + offset }, fontSize, spacing, shadowColor);
+    DrawTextEx(font, text, position, fontSize, spacing, textColor);
+}
+
 std::string FormatTimer(float secondsRemaining)
 {
     return std::format("{:.2f}s", secondsRemaining);

@@ -12,6 +12,7 @@ void DrawStrikeEx(Font font, const char* text, Vector2 position, float fontSize,
 
 void DrawTextOutline(const char* text, int x, int y, int fontSize, Color textColor, Color outlineColor, int outlineSize = 1);
 void DrawTextOutlineEx(Font font, const char* text, Vector2 position, float fontSize, float spacing, Color textColor, Color outlineColor, int outlineSize = 1);
+void DrawTextShadowEx(Font font, const char* text, Vector2 position, float fontSize, float spacing, Color textColor, Color shadowColor, int shadowOffset = 1);
 
 std::string FormatTimer(float secondsRemaining);
 std::string FormatQuantityPrefix(const std::string& name);

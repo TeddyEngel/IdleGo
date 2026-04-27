@@ -20,6 +20,8 @@ public:
     void setStrike(bool strike) { _strike = strike; }
     void setOutline(Color outlineColor, int outlineSize = 1);
     void clearOutline();
+    void setShadow(Color shadowColor, int shadowOffset = 1);
+    void clearShadow();
 
 protected:
     void onRender() const override;
@@ -36,6 +38,9 @@ private:
     bool _hasOutline = false;
     Color _outlineColor = BLACK;
     int _outlineSize = 1;
+    bool _hasShadow = false;
+    Color _shadowColor = BLACK;
+    int _shadowOffset = 1;
 };
 
 #endif
