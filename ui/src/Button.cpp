@@ -103,8 +103,6 @@ void Button::onUpdate(float deltaTime)
         return;
     }
 
-    SetMouseCursor(_hoverCursor);
-
     if (IsMouseButtonDown(MOUSE_LEFT_BUTTON))
         _state = State::Pressed;
     else

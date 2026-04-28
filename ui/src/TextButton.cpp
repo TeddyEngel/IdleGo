@@ -62,9 +62,6 @@ void TextButton::onUpdate(float deltaTime)
 
     _isHovered = CheckCollisionPointRec(mouse, bounds);
 
-    if (_isHovered)
-        SetMouseCursor(MOUSE_CURSOR_POINTING_HAND);
-
     if (_isHovered && IsMouseButtonReleased(MOUSE_LEFT_BUTTON) && !InputState::isDragInProgress())
     {
         if (_onClick)
