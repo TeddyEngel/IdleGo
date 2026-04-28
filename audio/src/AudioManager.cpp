@@ -156,6 +156,10 @@ bool AudioManager::loadMusic(const char* path)
         return false;
     }
     SetMusicVolume(_music, getEffectiveVolume(AudioChannel::Music));
+
+    if (_channelEnabled[static_cast<int>(AudioChannel::Music)])
+        PlayMusicStream(_music);
+
     return true;
 }
 
