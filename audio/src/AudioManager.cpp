@@ -42,18 +42,20 @@ void AudioManager::deinit()
 
 void AudioManager::update()
 {
-    UpdateMusicStream(_music);
+    if (IsMusicValid(_music))
+        UpdateMusicStream(_music);
 }
 
 void AudioManager::playMusic()
 {
-    if (_channelEnabled[static_cast<int>(AudioChannel::Music)])
+    if (_channelEnabled[static_cast<int>(AudioChannel::Music)] && IsMusicValid(_music))
         PlayMusicStream(_music);
 }
 
 void AudioManager::stopMusic()
 {
-    StopMusicStream(_music);
+    if (IsMusicValid(_music))
+        StopMusicStream(_music);
 }
 
 void AudioManager::playSound(const char* name) const
@@ -92,10 +94,13 @@ void AudioManager::setChannelEnabled(AudioChannel channel, bool enabled)
 
     if (channel == AudioChannel::Music)
     {
-        if (enabled)
-            PlayMusicStream(_music);
-        else
-            StopMusicStream(_music);
+        if (IsMusicValid(_music))
+        {
+            if (enabled)
+                PlayMusicStream(_music);
+            else
+                StopMusicStream(_music);
+        }
         _eventBus.emit(MusicEnabledChangedEvent{enabled});
     }
     else if (channel == AudioChannel::SFX)

@@ -49,7 +49,7 @@ private:
         AudioChannel channel;
     };
 
-    Music _music;
+    Music _music = {};
     std::unordered_map<std::string, SoundEntry> _sounds;
 
     std::array<float, AUDIO_CHANNEL_COUNT> _channelVolumes;
