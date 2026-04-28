@@ -42,8 +42,23 @@ void AudioManager::deinit()
 
 void AudioManager::update()
 {
-    if (IsMusicValid(_music))
-        UpdateMusicStream(_music);
+    if (!IsMusicValid(_music))
+        return;
+
+    UpdateMusicStream(_music);
+
+    #if defined(PLATFORM_WEB)
+        tryResumeMusicOnUserInteraction();
+    #endif
+}
+
+void AudioManager::tryResumeMusicOnUserInteraction()
+{
+    // Web browsers block audio until user interaction - check for mouse input to unblock
+    bool musicEnabled = _channelEnabled[static_cast<int>(AudioChannel::Music)];
+    
+    if (musicEnabled && !IsMusicStreamPlaying(_music) && IsMouseButtonDown(MOUSE_BUTTON_LEFT))
+        PlayMusicStream(_music);
 }
 
 void AudioManager::playMusic()
@@ -56,6 +71,11 @@ void AudioManager::stopMusic()
 {
     if (IsMusicValid(_music))
         StopMusicStream(_music);
+}
+
+bool AudioManager::isMusicPlaying() const
+{
+    return IsMusicValid(_music) && IsMusicStreamPlaying(_music);
 }
 
 void AudioManager::playSound(const char* name) const

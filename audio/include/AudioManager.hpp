@@ -21,6 +21,7 @@ public:
 
     void playMusic() override;
     void stopMusic() override;
+    bool isMusicPlaying() const override;
 
     void playSound(const char* name) const override;
 
@@ -42,6 +43,7 @@ public:
 
 private:
     float getEffectiveVolume(AudioChannel channel) const;
+    void tryResumeMusicOnUserInteraction();
 
     struct SoundEntry
     {

@@ -18,6 +18,7 @@ public:
 
     void playMusic() override {}
     void stopMusic() override {}
+    bool isMusicPlaying() const override { return false; }
 
     void playSound(const char*) const override {}
 

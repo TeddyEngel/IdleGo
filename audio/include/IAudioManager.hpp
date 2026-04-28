@@ -14,6 +14,7 @@ public:
 
     virtual void playMusic() = 0;
     virtual void stopMusic() = 0;
+    virtual bool isMusicPlaying() const = 0;
 
     virtual void playSound(const char* name) const = 0;
 
