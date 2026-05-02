@@ -55,7 +55,7 @@ private:
         if (image.data == nullptr)
             return;
         
-        int byteCount = image.width * image.height * 4;
+        int byteCount = GetPixelDataSize(image.width, image.height, image.format);
         std::memset(image.data, 0, byteCount);
     }
     
