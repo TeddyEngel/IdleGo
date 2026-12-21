@@ -9,9 +9,5 @@ target_link_libraries(engine_ui_tests PRIVATE
   GTest::gtest_main
 )
 
-target_include_directories(engine_ui_tests PRIVATE
-  ${CMAKE_SOURCE_DIR}/include
-)
-
 include(GoogleTest)
 gtest_discover_tests(engine_ui_tests)

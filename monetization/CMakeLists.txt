@@ -22,6 +22,6 @@ target_link_libraries(engine_monetization PUBLIC
 
 target_compile_features(engine_monetization PUBLIC cxx_std_20)
 
-if(BUILD_TESTING)
+if(IDLEGO_BUILD_TESTS)
   add_subdirectory(tests)
 endif()

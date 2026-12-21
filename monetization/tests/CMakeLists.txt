@@ -13,11 +13,4 @@ target_link_libraries(engine_monetization_tests PRIVATE
   GTest::gtest_main
 )
 
-target_include_directories(engine_monetization_tests PRIVATE 
-  ${CMAKE_SOURCE_DIR}/engine/monetization/include
-  ${CMAKE_SOURCE_DIR}/engine/core/include
-  ${CMAKE_SOURCE_DIR}/include
-  ${CMAKE_SOURCE_DIR}/external/raylib/src
-)
-
 add_test(NAME engine_monetization_tests COMMAND engine_monetization_tests)
