@@ -2,8 +2,6 @@
 
 A C++20 engine for idle and incremental games, built on raylib. It runs on desktop and on the web through Emscripten.
 
-IdleGo was extracted from WebClicker, so its history starts there.
-
 ## Modules
 
 Each module is a static library with its own `include/` directory.
