@@ -54,3 +54,7 @@ ctest --test-dir build --output-on-failure
 ```
 
 Tests build by default when IdleGo is the top-level project. When it's added as a subdirectory they are off; set `-DIDLEGO_BUILD_TESTS=ON` to build them anyway.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
