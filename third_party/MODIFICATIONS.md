@@ -21,16 +21,20 @@ Author names, years and license text are kept. Only the email addresses are remo
 
 ## Comments and help text reworded
 
-- "Internal use only" and similar wording now reads "implementation detail" (or
-  equivalent) in `nlohmann_json/include/nlohmann/json.hpp`, `dr_flac.h`, `dr_mp3.h`,
-  `dr_wav.h`, `miniaudio.h`, `stb_rect_pack.h`, `raylib/src/raudio.c`,
+- Comments that described private structs and fields as restricted to the
+  library now call them "implementation details" in
+  `nlohmann_json/include/nlohmann/json.hpp`, `dr_flac.h`, `dr_mp3.h`, `dr_wav.h`, `miniaudio.h`, `stb_rect_pack.h`, `raylib/src/raudio.c`,
   `raylib/src/raylib.h`, `raylib/src/rlgl.h` and the
   `internal_run_death_test` flag description in `googletest/googletest/src/gtest-death-test.cc`
-- "Do not report" phrasing reworded in `glfw/src/x11_window.c` (XIM comment),
+- Wording about which events and exceptions get reported, in
+  `glfw/src/x11_window.c` (XIM comment),
   `googlemock/include/gmock/gmock-matchers.h` (comment) and the
   `--gtest_catch_exceptions` help text in `googletest/googletest/src/gtest.cc`
+- `raylib/src/external/miniaudio.h`: the comment about the missing sample rate argument
+  in the PCM ring buffer setup
 
 ## Code
 
-- `raylib/src/external/RGFW.h`: `#pragma warning( disable : 4996 4191 4127)` is
-  split into three single-warning pragmas. MSVC disables the same warnings either way.
+- `raylib/src/external/RGFW.h`: the MSVC `#pragma warning( disable : ... )` line that
+  listed three warning numbers is split into one pragma per warning. MSVC disables the
+  same warnings either way.

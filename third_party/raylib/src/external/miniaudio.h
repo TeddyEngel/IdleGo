@@ -58652,7 +58652,7 @@ MA_API ma_result ma_pcm_rb_init_ex(ma_format format, ma_uint32 channels, ma_uint
 
     pRB->format     = format;
     pRB->channels   = channels;
-    pRB->sampleRate = 0;    /* The sample rate is not passed in as a parameter. */
+    pRB->sampleRate = 0;    /* This function has no sample rate parameter. */
 
     /* The PCM ring buffer is a data source. We need to get that set up as well. */
     {
