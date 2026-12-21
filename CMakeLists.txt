@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.25)
 project(IdleGo LANGUAGES C CXX)
 
 if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
@@ -29,39 +29,30 @@ endif()
 # -----------------------------
 # Dependencies
 # -----------------------------
-# A consuming project may already provide raylib, nlohmann_json or GoogleTest
-# (e.g. as submodules). Only fetch what is missing.
-include(FetchContent)
+# All dependencies are vendored in third_party/, so configuring never touches
+# the network. A parent project that already defines one of these targets
+# keeps its own copy.
+option(IDLEGO_PROVIDE_GTEST
+  "Add the vendored GoogleTest so the parent project can link GTest::gtest_main"
+  OFF)
 
 if(NOT TARGET nlohmann_json::nlohmann_json)
-  FetchContent_Declare(
-    json
-    URL https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz
-  )
-  FetchContent_MakeAvailable(json)
+  add_subdirectory(third_party/nlohmann_json)
 endif()
 
 if(NOT TARGET raylib)
   set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
   set(BUILD_GAMES OFF CACHE BOOL "" FORCE)
   set(USE_EXTERNAL_GLFW OFF CACHE BOOL "" FORCE)
-  FetchContent_Declare(
-    raylib
-    URL https://github.com/raysan5/raylib/archive/29b9c050c78b14afaddf0087d8f70f3f6d7c80f1.tar.gz
-  )
-  FetchContent_MakeAvailable(raylib)
+  add_subdirectory(third_party/raylib)
 endif()
 
-if(IDLEGO_BUILD_TESTS)
+if(IDLEGO_BUILD_TESTS OR IDLEGO_PROVIDE_GTEST)
   enable_testing()
   if(NOT TARGET GTest::gtest_main)
     set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
     set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
-    FetchContent_Declare(
-      googletest
-      URL https://github.com/google/googletest/archive/73a63ea05dc8ca29ec1d2c1d66481dd0de1950f1.tar.gz
-    )
-    FetchContent_MakeAvailable(googletest)
+    add_subdirectory(third_party/googletest)
   endif()
 endif()
 
