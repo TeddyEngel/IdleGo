@@ -27,7 +27,7 @@
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 //
-// Author: david.schuldenfrei@gmail.com (David Schuldenfrei)
+// Author: David Schuldenfrei
 
 // Unit test for Google Test's --gtest_list_tests and --gtest_output flag.
 //

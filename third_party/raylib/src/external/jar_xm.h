@@ -2,9 +2,9 @@
 //
 // ORIGINAL LICENSE - FOR LIBXM:
 //
-// Author: Romain "Artefact2" Dalmaso <artefact2@gmail.com>
+// Author: Romain "Artefact2" Dalmaso
 // Contributor: Dan Spencer <dan@atomicpotato.net>
-// Repackaged into jar_xm.h By: Joshua Adam Reisenauer <kd7tck@gmail.com>
+// Repackaged into jar_xm.h By: Joshua Adam Reisenauer
 // This program is free software. It comes without any warranty, to the
 // extent permitted by applicable law. You can redistribute it and/or
 // modify it under the terms of the Do What The Fuck You Want To Public

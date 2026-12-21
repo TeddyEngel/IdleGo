@@ -438,7 +438,7 @@ typedef enum {
 // NOTE: Organized by priority level
 typedef enum {
     RL_LOG_ALL = 0,             // Display all logs
-    RL_LOG_TRACE,               // Trace logging, intended for internal use only
+    RL_LOG_TRACE,               // Trace logging, intended for library debugging
     RL_LOG_DEBUG,               // Debug logging, used for internal debugging, it should be disabled on release builds
     RL_LOG_INFO,                // Info logging, used for program execution info
     RL_LOG_WARNING,             // Warning logging, used on recoverable failures

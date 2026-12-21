@@ -2,7 +2,7 @@
 WAV audio loader and writer. Choice of public domain or MIT-0. See license statements at the end of this file.
 dr_wav - v0.14.0 - TBD
 
-David Reid - mackron@gmail.com
+David Reid
 
 GitHub: https://github.com/mackron/dr_libs
 */
@@ -458,7 +458,7 @@ The read pointer will be sitting on the first byte after the chunk's header. You
 typedef drwav_uint64 (* drwav_chunk_proc)(void* pChunkUserData, drwav_read_proc onRead, drwav_seek_proc onSeek, void* pReadSeekUserData, const drwav_chunk_header* pChunkHeader, drwav_container container, const drwav_fmt* pFMT);
 
 
-/* Structure for internal use. Only used for loaders opened with drwav_init_memory(). */
+/* Implementation detail. Only used for loaders opened with drwav_init_memory(). */
 typedef struct
 {
     const drwav_uint8* data;
@@ -466,7 +466,7 @@ typedef struct
     size_t currentReadPos;
 } drwav__memory_stream;
 
-/* Structure for internal use. Only used for writers opened with drwav_init_memory_write(). */
+/* Implementation detail. Only used for writers opened with drwav_init_memory_write(). */
 typedef struct
 {
     void** ppData;

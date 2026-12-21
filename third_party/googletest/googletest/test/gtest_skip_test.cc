@@ -27,7 +27,7 @@
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 //
-// Author: arseny.aprelev@gmail.com (Arseny Aprelev)
+// Author: Arseny Aprelev
 //
 
 #include "gtest/gtest.h"

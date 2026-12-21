@@ -44,8 +44,8 @@
 //
 // LISCENSE:
 //
-// Written by: Jean-François DEL NERO (http://hxc2001.com/) <Email : jeanfrancoisdelnero <> free.fr>
-// Adapted to jar_mod by: Joshua Adam Reisenauer <kd7tck@gmail.com>
+// Written by: Jean-François DEL NERO (http://hxc2001.com/)
+// Adapted to jar_mod by: Joshua Adam Reisenauer
 // This program is free software. It comes without any warranty, to the
 // extent permitted by applicable law. You can redistribute it and/or
 // modify it under the terms of the Do What The Fuck You Want To Public

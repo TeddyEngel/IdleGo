@@ -3,7 +3,7 @@
 //------------------------------------------------------------------------
 // Copyright (c) 2002-2006 Marcus Geelnard
 // Copyright (c) 2006-2019 Camilla Löwy <elmindreda@glfw.org>
-// Copyright (c) 2024 M374LX <wilsalx@gmail.com>
+// Copyright (c) 2024 M374LX
 //
 // This software is provided 'as-is', without any express or implied
 // warranty. In no event will the authors be held liable for any damages
@@ -1249,7 +1249,7 @@ static void processEvent(XEvent *event)
 
             if (window->x11.ic)
             {
-                // HACK: Do not report the key press events duplicated by XIM
+                // HACK: Skip the key press events duplicated by XIM
                 //       Duplicate key releases are filtered out implicitly by
                 //       the GLFW key repeat logic in _glfwInputKey
                 //       A timestamp per key is used to handle simultaneous keys

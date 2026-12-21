@@ -6761,7 +6761,7 @@ static const char kColorEncodedHelpMessage[] =
     "      test framework.\n"
     "  @G--" GTEST_FLAG_PREFIX_
     "catch_exceptions=0@D\n"
-    "      Do not report exceptions as test failures. Instead, allow them\n"
+    "      Exceptions are not counted as test failures. Instead, allow them\n"
     "      to crash the program or throw a pop-up (on Windows).\n"
     "\n"
     "Except for @G--" GTEST_FLAG_PREFIX_

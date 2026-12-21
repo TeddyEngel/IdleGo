@@ -169,7 +169,9 @@ int main() {
 	#pragma comment(lib, "shell32")
 	#pragma comment(lib, "User32")
     #pragma warning( push )
-	#pragma warning( disable : 4996 4191 4127)
+	#pragma warning( disable : 4996 )
+	#pragma warning( disable : 4191 )
+	#pragma warning( disable : 4127 )
     #if _MSC_VER < 600
         #define RGFW_C89
     #endif

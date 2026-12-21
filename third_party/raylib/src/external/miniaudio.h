@@ -2,7 +2,7 @@
 Audio playback and capture library. Choice of public domain or MIT-0. See license statements at the end of this file.
 miniaudio - v0.11.24 - 2026-01-17
 
-David Reid - mackron@gmail.com
+David Reid
 
 Website:       https://miniaud.io
 Documentation: https://miniaud.io/docs
@@ -10787,7 +10787,7 @@ struct ma_node_base
     /* Memory management. */
     ma_node_input_bus _inputBuses[MA_MAX_NODE_LOCAL_BUS_COUNT];
     ma_node_output_bus _outputBuses[MA_MAX_NODE_LOCAL_BUS_COUNT];
-    void* _pHeap;   /* A heap allocation for internal use only. pInputBuses and/or pOutputBuses will point to this if the bus count exceeds MA_MAX_NODE_LOCAL_BUS_COUNT. */
+    void* _pHeap;   /* A heap allocation owned by the implementation. pInputBuses and/or pOutputBuses will point to this if the bus count exceeds MA_MAX_NODE_LOCAL_BUS_COUNT. */
     ma_bool32 _ownsHeap;    /* If set to true, the node owns the heap allocation and _pHeap will be freed in ma_node_uninit(). */
 };
 

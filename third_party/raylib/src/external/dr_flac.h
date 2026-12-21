@@ -2,7 +2,7 @@
 FLAC audio decoder. Choice of public domain or MIT-0. See license statements at the end of this file.
 dr_flac - v0.13.0 - TBD
 
-David Reid - mackron@gmail.com
+David Reid
 
 GitHub: https://github.com/mackron/dr_libs
 */
@@ -496,7 +496,7 @@ will be set to one of the DRFLAC_METADATA_BLOCK_TYPE_* tokens.
 typedef void (* drflac_meta_proc)(void* pUserData, drflac_metadata* pMetadata);
 
 
-/* Structure for internal use. Only used for decoders opened with drflac_open_memory. */
+/* Implementation detail. Only used for decoders opened with drflac_open_memory. */
 typedef struct
 {
     const drflac_uint8* data;
@@ -504,7 +504,7 @@ typedef struct
     size_t currentReadPos;
 } drflac__memory_stream;
 
-/* Structure for internal use. Used for bit streaming. */
+/* Implementation detail. Used for bit streaming. */
 typedef struct
 {
     /* The function to call when more data needs to be read. */
@@ -677,10 +677,10 @@ typedef struct
     /* A pointer to the seek table. This is an offset of pExtraData, or NULL if there is no seek table. */
     drflac_seekpoint* pSeekpoints;
 
-    /* Internal use only. Only used with Ogg containers. Points to a drflac_oggbs object. This is an offset of pExtraData. */
+    /* Implementation detail. Only used with Ogg containers. Points to a drflac_oggbs object. This is an offset of pExtraData. */
     void* _oggbs;
 
-    /* Internal use only. Used for profiling and testing different seeking modes. */
+    /* Implementation detail. Used for profiling and testing different seeking modes. */
     drflac_bool32 _noSeekTableSeek    : 1;
     drflac_bool32 _noBinarySearchSeek : 1;
     drflac_bool32 _noBruteForceSeek   : 1;
@@ -775,7 +775,7 @@ Remarks
 The same as drflac_open(), except attempts to open the stream even when a header block is not present.
 
 Because the header is not necessarily available, the caller must explicitly define the container (Native or Ogg). Do not set this to `drflac_container_unknown`
-as that is for internal use only.
+as that value is reserved for the library itself.
 
 Opening in relaxed mode will continue reading data from onRead until it finds a valid frame. If a frame is never found it will continue forever. To abort,
 force your `onRead` callback to return 0, which dr_flac will use as an indicator that the end of the stream was found.
