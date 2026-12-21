@@ -18,18 +18,24 @@ Each module is a static library with its own `include/` directory.
 
 ## Dependencies
 
-- raylib (pinned to commit `29b9c050`)
-- nlohmann/json 3.11.3
-- GoogleTest, for the tests only
+The dependencies are committed in `third_party/`, so a plain clone builds offline with nothing downloaded at configure time.
 
-CMake downloads each of these with FetchContent, but only when the target doesn't already exist. A game that ships its own raylib, `nlohmann_json::nlohmann_json` or `GTest::gtest_main` should define those targets before adding IdleGo.
+| Dependency | Version | License |
+|------------|---------|---------|
+| raylib | commit `29b9c050` (`src/` and its CMake files only) | zlib |
+| nlohmann/json | 3.11.3, single header | MIT |
+| GoogleTest | commit `73a63ea0` | BSD-3-Clause |
+
+To update one, replace its folder in `third_party/` with the new upstream files and update this table.
+
+If the parent project already defines `raylib`, `nlohmann_json::nlohmann_json` or `GTest::gtest_main` before adding IdleGo, IdleGo uses that target instead of its own copy.
 
 ## Using it in a game
 
 Add IdleGo as a submodule and include it from your `CMakeLists.txt`:
 
 ```cmake
-add_subdirectory(external/raylib)       # optional, IdleGo fetches it otherwise
+set(IDLEGO_PROVIDE_GTEST ON)  # only if the game's own tests need GTest::gtest_main
 add_subdirectory(external/IdleGo)
 
 target_link_libraries(game PRIVATE
